@@ -669,3 +669,4 @@ window.saveStock = async function(id) {
         toast(e.message);
     }
 };
+init();
