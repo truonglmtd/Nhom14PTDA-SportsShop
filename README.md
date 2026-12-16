@@ -59,7 +59,3 @@ Các bảng:
 - `GET/POST /api/admin/products`, `PUT/DELETE /api/admin/products/:id`
 - `GET/PATCH /api/admin/orders`, `GET /api/admin/report`
 
-## Ghi chú
-- Đây là bản đồ án/portfolio; thanh toán đang dùng COD, chưa tích hợp cổng thanh toán ngân hàng.
-- Ảnh sản phẩm lấy từ URL ảnh bên ngoài, cần internet để hiển thị.
-- Nếu triển khai thật cho khách hàng, cần bổ sung CSRF protection, rate limiting, xác thực email, chính sách bảo mật, sao lưu database và kiểm thử bảo mật.
