@@ -79,6 +79,14 @@ const getUser = req => req.session.user || null;
 const auth = (req,res,next)=>getUser(req)?next():res.status(401).json({error:'Vui lòng đăng nhập.'});
 const admin = (req,res,next)=>getUser(req)?.role==='admin'?next():res.status(403).json({error:'Bạn không có quyền truy cập.'});
 const safeUser = u => ({id:u.id,name:u.name,email:u.email,phone:u.phone,address:u.address,age:u.age,role:u.role});
+// Các phiên bản sản phẩm dùng chung máy chủ và cơ sở dữ liệu.
+app.get('/v1', (req,res)=>res.sendFile(path.join(__dirname,'public','v1','index.html')));
+app.get('/v1/', (req,res)=>res.sendFile(path.join(__dirname,'public','v1','index.html')));
+app.get('/v2', (req,res)=>res.sendFile(path.join(__dirname,'public','v2','index.html')));
+app.get('/v2/', (req,res)=>res.sendFile(path.join(__dirname,'public','v2','index.html')));
+app.get('/v3', (req,res)=>res.sendFile(path.join(__dirname,'public','v3','index.html')));
+app.get('/v3/', (req,res)=>res.sendFile(path.join(__dirname,'public','v3','index.html')));
+
 app.get('/api/me',(req,res)=>res.json({user:getUser(req)}));
 app.post('/api/register',(req,res)=>{
  const {name,email,password,phone=''}=req.body;
@@ -220,7 +228,7 @@ app.get('/api/my-orders', auth, (req, res) => {
 app.get('/api/admin/products',auth,admin,(req,res)=>res.json(db.prepare('SELECT p.*,c.name category FROM products p LEFT JOIN categories c ON c.id=p.category_id ORDER BY p.id DESC').all()));
 app.post('/api/admin/products',auth,admin,(req,res)=>{
  const {name,description='',price,stock,image='',category_id}=req.body;
- if(!name?.trim()||!Number.isFinite(Number(price))||Number(price)<0||!Number.isInteger(Number(stock))||Number(stock)<0)return res.status(400).json({error:'Vui lòng kiểm tra tên, giá và số lượng.'});
+ if(!name?.trim()||!Number.isFinite(Number(price))||Number(price)<=0||!Number.isInteger(Number(stock))||Number(stock)<0)return res.status(400).json({error:'Vui lòng kiểm tra tên, giá phải lớn hơn 0 và số lượng.'});
  const r=db.prepare('INSERT INTO products(name,description,price,stock,image,category_id) VALUES(?,?,?,?,?,?)').run(name.trim(),description,Number(price),Number(stock),image,category_id?Number(category_id):null);
  res.json({message:'Đã thêm sản phẩm.',id:r.lastInsertRowid});
 });
@@ -278,5 +286,5 @@ app.get('/api/admin/report',auth,admin,(req,res)=>res.json({
  productCount:db.prepare('SELECT COUNT(*) n FROM products WHERE active=1').get().n,
  bestSellers:db.prepare('SELECT product_name name,SUM(quantity) quantity FROM order_items GROUP BY product_name ORDER BY quantity DESC LIMIT 5').all()
 }));
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','v3','index.html')));
 app.listen(PORT,'0.0.0.0',()=>console.log(`Sport Shop running on port ${PORT}`));

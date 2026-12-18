@@ -63,3 +63,14 @@ Các bảng:
 - Đây là bản đồ án/portfolio; thanh toán đang dùng COD, chưa tích hợp cổng thanh toán ngân hàng.
 - Ảnh sản phẩm lấy từ URL ảnh bên ngoài, cần internet để hiển thị.
 - Nếu triển khai thật cho khách hàng, cần bổ sung CSRF protection, rate limiting, xác thực email, chính sách bảo mật, sao lưu database và kiểm thử bảo mật.
+
+
+## Các phiên bản theo báo cáo
+
+Sau khi chạy `npm install` và `npm start`, mở các địa chỉ:
+
+- `http://localhost:3000/v1` — V1.0: xem danh sách, tìm kiếm sản phẩm, giỏ hàng (US3.1, US3.2, US4.1).
+- `http://localhost:3000/v2` — V2.0: kế thừa V1.0 và bổ sung đăng ký, đăng nhập (US1.1, US1.2).
+- `http://localhost:3000/v3` — V3.0: kế thừa V2.0 và bổ sung chức năng nhân viên thêm sản phẩm mới (US6.1).
+
+V3.0 yêu cầu đăng nhập bằng tài khoản có quyền Admin để truy cập chức năng thêm sản phẩm. Biểu mẫu kiểm tra giá phải lớn hơn 0 và số lượng tồn kho là số nguyên không âm. Các phiên bản sử dụng chung máy chủ và cơ sở dữ liệu SQLite.
